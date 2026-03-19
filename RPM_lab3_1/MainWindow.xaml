@@ -1,0 +1,40 @@
+﻿<Window x:Class="RPM_lab3_1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RPM_lab3_1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Label Content="Цвет фигур:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"/>
+
+            <ComboBox x:Name="cmbColor" 
+                      Width="160" 
+                      Margin="12" 
+                      SelectedIndex="0"
+                      SelectionChanged="cmbColor_SelectionChanged">
+                <ComboBoxItem Content="Красный"/>
+                <ComboBoxItem Content="Синий"/>
+                <ComboBoxItem Content="Зелёный"/>
+            </ComboBox>
+            <Button x:Name="btnRedraw" 
+                    Content="Перерисовать" 
+                    Margin="20" 
+                    Padding="12,6"
+                    Click="btnRedraw_Click"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spShapes" 
+                        Orientation="Vertical"
+                        HorizontalAlignment="Left"/>
+        </ScrollViewer>
+    </Grid>
+</Window>
